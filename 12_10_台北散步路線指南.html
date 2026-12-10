@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>12/10（四）台北散步路線指南｜大稻埕・寧夏夜市・西門町</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Kiln palette: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Harmonized semantic & surface washes */
+      --positive: #3b6343;
+      --warning: #8a5620;
+      --focus: #9e3b2b;
+      --moss-tint: #e4ebe2;
+      --cinnabar-tint: #f6e7e4;
+      --dock-bg: rgb(244 241 234 / 0.96);
+      --dock-border: #c7bfb0;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans TC', 'Noto Sans JP', serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', 'Noto Sans JP', monospace;
+
+      /* Shape: 2px hand-trimmed paper corners */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-moss-left: 2px solid var(--secondary);
+      --label-tracking: 0.14em;
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.35rem + 2.4vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 5.5rem;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-xl);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero / Title Block */
+    .hero-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .hero-copy {
+      flex: 1;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hero-subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.4;
+      margin: var(--space-sm) 0 0;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      line-height: 1.3;
+      border-radius: var(--rounded);
+    }
+
+    /* Route Anchor Card */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .route-anchor-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .route-anchor-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    /* Overview Strip */
+    .zone-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .zone-summary-btn {
+      appearance: none;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-top: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .zone-summary-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .zone-summary-btn:active {
+      background: var(--surface-container-high);
+    }
+
+    .zone-summary-time {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .zone-summary-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .zone-summary-count {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Global Language Bar */
+    .lang-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+    }
+
+    .lang-toolbar-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .lang-mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .mode-btn {
+      appearance: none;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-sm);
+      min-height: 44px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .mode-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Zone Sections */
+    .zone-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      scroll-margin-top: var(--space-md);
+    }
+
+    .zone-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .zone-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .zone-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .zone-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .zone-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .stops-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Stop Card */
+    .stop-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-top: var(--rule-linen);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .stop-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .stop-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-primary);
+      background: var(--primary);
+      padding: 2px 7px;
+      border-radius: var(--rounded);
+      letter-spacing: 0.08em;
+    }
+
+    .stop-hours {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .note-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--secondary);
+    }
+
+    .note-tag.is-cash {
+      background: var(--cinnabar-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .note-tag.is-lang {
+      background: var(--moss-tint);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .stop-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stop-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .stop-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--background);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: 2px 8px;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .category-bilingual {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .stop-desc {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      max-width: 65ch;
+    }
+
+    /* Night Market Recommendations */
+    .stall-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .stall-item {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: 6px 8px;
+    }
+
+    .stall-name {
+      display: block;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .stall-dish {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    /* Card Action Row (One-handed thumb reachable) */
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      margin-top: var(--space-xs);
+    }
+
+    .copy-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .copy-btn:hover {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+
+    .copy-btn.is-copied {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .tr-btn-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .tr-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 0 12px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tr-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .tr-btn.is-open {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Translation Drawer */
+    .tr-panels {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .tr-panel {
+      display: none;
+      background: var(--background);
+      border-left: var(--rule-moss-left);
+      border-top: var(--rule-linen);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .tr-panel.is-visible {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tr-lang-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: 4px;
+    }
+
+    .tr-lang-code {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tr-cat-pill {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      padding: 1px 6px;
+      border-radius: var(--rounded);
+    }
+
+    .tr-name {
+      margin: 0 0 2px;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .tr-hours {
+      margin: 0 0 6px;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .tr-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .tr-stalls {
+      margin: var(--space-xs) 0 0;
+      padding-left: 1.1rem;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Footer return card & source note */
+    .footer-note {
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Fixed Bottom Thumb Dock */
+    .thumb-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--dock-bg);
+      border-top: 1px solid var(--dock-border);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .thumb-dock-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .dock-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 4px 6px;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .dock-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .dock-btn.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .dock-btn-sub {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+
+    .dock-top-btn {
+      appearance: none;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dock-top-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .zone-overview-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stall-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .card-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .copy-btn {
+        width: 100%;
+      }
+      .tr-btn-group {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <main class="page-grid">
+    <header class="hero-block">
+      <div class="hero-copy">
+        <p class="kicker">2026 / 12 / 10 THU ・ TAIPEI WALKING GUIDE</p>
+        <h1 class="display-title">12/10（四）台北散步路線</h1>
+        <p class="hero-subhead">大稻埕老街巡禮、寧夏夜市饗宴與西門町夜遊動線</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">台北散步・一二一〇</div>
+    </header>
+
+    <section class="washi-card" aria-label="起迄點與動線摘要">
+      <div class="route-anchor-label">
+        <span>起點與終點</span>
+        <span>・</span>
+        <span>ORIGIN &amp; RETURN</span>
+      </div>
+      <p class="route-anchor-text">
+        城市商旅－南西館 出發 ➔ 大稻埕（15:00–17:30）➔ 寧夏夜市（17:45–19:45）➔ 西門町（19:55–21:30）➔ 返回城市商旅－南西館
+      </p>
+    </section>
+
+    <section class="zone-overview-grid" aria-label="三大路線時段總覽">
+      <button type="button" class="zone-summary-btn" onclick="jumpToZone('zone-dadaocheng')">
+        <span class="zone-summary-time">15:00–17:30</span>
+        <span class="zone-summary-name">一、大稻埕</span>
+        <span class="zone-summary-count">站點 01–17（共 17 站）</span>
+      </button>
+      <button type="button" class="zone-summary-btn" onclick="jumpToZone('zone-ningxia')">
+        <span class="zone-summary-time">17:45–19:45</span>
+        <span class="zone-summary-name">二、寧夏夜市</span>
+        <span class="zone-summary-count">站點 18–20（共 3 站）</span>
+      </button>
+      <button type="button" class="zone-summary-btn" onclick="jumpToZone('zone-ximen')">
+        <span class="zone-summary-time">19:55–21:30</span>
+        <span class="zone-summary-name">三、西門町</span>
+        <span class="zone-summary-count">站點 21–28（共 8 站）</span>
+      </button>
+    </section>
+
+    <section class="lang-toolbar" aria-label="語言顯示切換">
+      <span class="lang-toolbar-title">譯文展開切換</span>
+      <div class="lang-mode-group" role="group" aria-label="全頁語言模式">
+        <button type="button" class="mode-btn is-active" id="mode-zh" onclick="setGlobalLangMode('zh')">僅繁中</button>
+        <button type="button" class="mode-btn" id="mode-en" onclick="setGlobalLangMode('en')">＋English</button>
+        <button type="button" class="mode-btn" id="mode-ja" onclick="setGlobalLangMode('ja')">＋日本語</button>
+        <button type="button" class="mode-btn" id="mode-all" onclick="setGlobalLangMode('all')">三語全開</button>
+      </div>
+    </section>
+
+    <div id="route-container"></div>
+
+    <section class="washi-card" aria-label="返程資訊">
+      <div class="route-anchor-label">
+        <span>行程結束・返程</span>
+        <span>・</span>
+        <span>RETURN</span>
+      </div>
+      <p class="route-anchor-text">
+        21:30 結束西門町散步後，返回起點「城市商旅－南西館」休息。
+      </p>
+    </section>
+
+    <footer class="footer-note">
+      資料彙整自台北大稻埕、寧夏觀光夜市與西門町週四營業公開資訊與旅遊指南整理（500輯、Marie Claire、FunTime、台北市觀光資訊、店家公開門市資訊）。實際營業時段與現場供應狀況請依店家當日公告為準。
+    </footer>
+  </main>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+  <nav class="thumb-dock" aria-label="區域快速跳轉">
+    <div class="thumb-dock-inner">
+      <button type="button" class="dock-btn is-current" id="dock-zone-dadaocheng" onclick="jumpToZone('zone-dadaocheng')">
+        <span>大稻埕</span>
+        <span class="dock-btn-sub">15:00–17:30</span>
+      </button>
+      <button type="button" class="dock-btn" id="dock-zone-ningxia" onclick="jumpToZone('zone-ningxia')">
+        <span>寧夏夜市</span>
+        <span class="dock-btn-sub">17:45–19:45</span>
+      </button>
+      <button type="button" class="dock-btn" id="dock-zone-ximen" onclick="jumpToZone('zone-ximen')">
+        <span>西門町</span>
+        <span class="dock-btn-sub">19:55–21:30</span>
+      </button>
+      <button type="button" class="dock-top-btn" onclick="scrollToTopPage()" aria-label="回到頂部">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5"></path>
+          <path d="M5 12l7-7 7 7"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const ZONES = [
+      {
+        id: `zone-dadaocheng`,
+        kicker: `PART 01 ・ 15:00–17:30`,
+        title: `大稻埕`,
+        meta: `站點 01–17 ・ 百年老街、選品與傳統美食`,
+        stops: [
+          {
+            num: `01`,
+            nameZh: `A Design&Life Project`,
+            nameEn: `A Design&Life Project`,
+            nameJa: `A Design&Life Project`,
+            catZh: `選品店`,
+            catEn: `Select Shop`,
+            catJa: `セレクトショップ`,
+            hoursZh: `11:00–19:00（部分資料 11:30–19:30）`,
+            hoursEn: `11:00–19:00 (some listings 11:30–19:30)`,
+            hoursJa: `11:00–19:00（一部情報では11:30–19:30）`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `位於南京西路的居家生活選物店，匯聚質感生活道具、工業風設計器皿與風格物件，適合作為大稻埕散步起點。`,
+            descEn: `A curated lifestyle and home goods shop on Nanjing West Road, showcasing refined everyday tools, industrial-inspired housewares, and design objects to open your Dadaocheng walk.`,
+            descJa: `南京西路に位置するライフスタイルセレクトショップ。センスの光る生活道具やインダストリアル調の雑貨が揃い、大稻埕散策のスタートに最適です。`
+          },
+          {
+            num: `02`,
+            nameZh: `小花園鞋莊｜Little Garden 大稻埕直營門市`,
+            nameEn: `Little Garden — Dadaocheng Flagship`,
+            nameJa: `小花園鞋莊｜Little Garden 大稻埕直営店`,
+            catZh: `選品店`,
+            catEn: `Select Shop`,
+            catJa: `セレクトショップ`,
+            hoursZh: `09:30–19:00`,
+            hoursEn: `09:30–19:00`,
+            hoursJa: `09:30–19:00`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `承襲台灣手工繡花鞋工藝的老字號品牌直營門市，在老街區呈現融合傳統刺繡美學與現代日常穿搭的特色鞋履與配件。`,
+            descEn: `Direct flagship of a heritage Taiwanese embroidered shoe house, blending classic artisanal needlework with modern, wearable footwear and accessories.`,
+            descJa: `台湾伝統の手作り刺繍靴を受け継ぐ老舗ブランドの直営店舗。クラシックな刺繍の美しさと現代の装いに馴染む靴や小物が並びます。`
+          },
+          {
+            num: `03`,
+            nameZh: `幻猻家珈琲 Pallas Café`,
+            nameEn: `Pallas Café`,
+            nameJa: `幻猻家珈琲 Pallas Café`,
+            catZh: `咖啡廳`,
+            catEn: `Café`,
+            catJa: `カフェ`,
+            hoursZh: `10:00–21:00（或 11:00–18:00）`,
+            hoursEn: `10:00–21:00 (or 11:00–18:00)`,
+            hoursJa: `10:00–21:00（または11:00–18:00）`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `藏身迪化街一段巷弄的老宅咖啡廳，空間沉靜富有昭和與台灣老屋氣息，適合逛街途中歇腳品味手沖咖啡。`,
+            descEn: `A serene heritage-house café tucked in an alley off Dihua Street, offering specialty coffee and a quiet afternoon pause inside a historic setting.`,
+            descJa: `迪化街の路地裏に佇む古民家カフェ。昭和の趣と台湾の古い町家の空気が溶け合う静かな空間で、こだわりのコーヒーを楽しめます。`
+          },
+          {
+            num: `04`,
+            nameZh: `以賽亞 Isaiah 咖啡廳｜酒吧`,
+            nameEn: `Isaiah Café & Bar`,
+            nameJa: `以賽亞 Isaiah カフェ＆バー`,
+            catZh: `咖啡廳／酒吧`,
+            catEn: `Café & Bar`,
+            catJa: `カフェ＆バー`,
+            hoursZh: `11:00／12:00–01:00`,
+            hoursEn: `11:00/12:00–01:00`,
+            hoursJa: `11:00/12:00–01:00`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `緊鄰幻猻家珈琲的複合式空間，日間供應咖啡飲品、入夜後轉為微醺酒吧，展現大稻埕巷弄日夜交替的多元面貌。`,
+            descEn: `Situated beside Pallas Café in a historic lane, serving coffee by day and shifting into an atmospheric bar into the late night.`,
+            descJa: `幻猻家珈琲の隣にある複合スペース。昼はカフェ、夜はムーディーなバーへと表情を変え、大稻埕の路地文化を感じられます。`
+          },
+          {
+            num: `05`,
+            nameZh: `金仙魚丸`,
+            nameEn: `Jin Xian Fish Ball`,
+            nameJa: `金仙魚丸`,
+            catZh: `小吃`,
+            catEn: `Local Eatery`,
+            catJa: `ローカルグルメ`,
+            hoursZh: `07:00–19:00`,
+            hoursEn: `07:00–19:00`,
+            hoursJa: `07:00–19:00`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `永樂市場周邊人氣台式小吃，以彈牙鮮甜的手工魚丸湯聞名，也可搭配滷肉飯、蝦捲等傳統街邊美食享用。`,
+            descEn: `A popular local eatery near Yongle Market, famous for springy handmade fish ball soup alongside classic braised pork rice and shrimp rolls.`,
+            descJa: `永楽市場近くの人気台湾ローカル食堂。プリッとした食感の魚団子スープをはじめ、魯肉飯やエビ巻きなど定番の味を楽しめます。`
+          },
+          {
+            num: `06`,
+            nameZh: `滋生青草店`,
+            nameEn: `Zi Sheng Herbal Tea Shop`,
+            nameJa: `滋生青草店`,
+            catZh: `飲品`,
+            catEn: `Herbal Drinks`,
+            catJa: `薬草茶・ドリンク`,
+            hoursZh: `08:00–20:00`,
+            hoursEn: `08:00–20:00`,
+            hoursJa: `08:00–20:00`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `立足大稻埕民樂街的傳統青草茶老店，以古法熬煮清涼退火的青草茶與苦茶，在散步途中來一杯特別清爽解渴。`,
+            descEn: `A traditional Taiwanese herbal tea shop on Minle Street, simmering cooling grass tea and botanical infusions that refresh the palate on a walk.`,
+            descJa: `民楽街にある老舗の薬草茶専門店。昔ながらの製法で煮出した爽やかな青草茶や薬草ドリンクが、街歩きの喉を潤してくれます。`
+          },
+          {
+            num: `07`,
+            nameZh: `台北霞海城隍廟`,
+            nameEn: `Taipei Xia-Hai City God Temple`,
+            nameJa: `台北霞海城隍廟`,
+            catZh: `廟宇`,
+            catEn: `Temple`,
+            catJa: `寺院・廟宇`,
+            hoursZh: `07:00–19:00`,
+            hoursEn: `07:00–19:00`,
+            hoursJa: `07:00–19:00`,
+            noteZh: `備有日語／英語簡介`,
+            noteType: `lang`,
+            descZh: `大稻埕歷史信仰核心，以靈驗的月老與城隍爺信仰聞名海內外；廟方貼心備有日語與英語簡介，方便國際旅客深度體驗台灣廟宇文化。`,
+            descEn: `The spiritual heart of Dadaocheng, renowned worldwide for the Matchmaker God (Yue Lao) and City God. English and Japanese worship guides are available on site.`,
+            descJa: `大稻埕の信仰の中心であり、縁結びの神様「月下老人」でも有名。日本語・英語の参拝案内パンフレットがあり、海外からの参拝客も安心です。`
+          },
+          {
+            num: `08`,
+            nameZh: `蔡記迪化街古早味蚵嗲`,
+            nameEn: `Cai Ji Dihua Street Oyster Fritters`,
+            nameJa: `蔡記迪化街古早味蚵嗲`,
+            catZh: `小吃`,
+            catEn: `Street Snack`,
+            catJa: `屋台グルメ`,
+            hoursZh: `10:00–17:30`,
+            hoursEn: `10:00–17:30`,
+            hoursJa: `10:00–17:30`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `隱身民生西路巷內的傳統炸物攤，現點現炸的古早味蚵嗲外皮金黃酥脆、內餡飽滿鮮香，充滿道地台式點心魅力。`,
+            descEn: `A nostalgic street stall tucked off Minsheng West Road, frying crispy golden oyster fritters packed with fresh oysters and chives to order.`,
+            descJa: `民生西路の路地にある昔ながらの揚げ物屋台。注文ごとに揚げるサクサクの「蚵嗲（牡蠣の揚げ包み）」は、大稻埕ならではの素朴な味わいです。`
+          },
+          {
+            num: `09`,
+            nameZh: `妙口四神湯肉包專賣店`,
+            nameEn: `Miaokou Four-Ingredient Soup & Pork Buns`,
+            nameJa: `妙口四神湯肉包専売店`,
+            catZh: `小吃`,
+            catEn: `Street Snack`,
+            catJa: `軽食・肉まん`,
+            hoursZh: `11:30–17:00`,
+            hoursEn: `11:30–17:00`,
+            hoursJa: `11:30–17:00`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `迪化街口極具名氣的傳統小攤，主打溫潤甘甜的四神湯與紮實多汁的手工肉包；營業至 17:00，建議午後優先品嚐。`,
+            descEn: `A renowned Dihua Street stand specializing in soothing herbal four-ingredient soup and juicy steamed pork buns. Closes at 17:00.`,
+            descJa: `優しい味わいの「四神湯（薬膳モツスープ）」とジューシーな手作り肉まんが名物の人気屋台。17:00閉店のため午後の訪問がおすすめです。`
+          },
+          {
+            num: `10`,
+            nameZh: `加福奇士蛋糕專門店`,
+            nameEn: `Chia Fu Cheese Cake Bakery`,
+            nameJa: `加福奇士蛋糕専売店`,
+            catZh: `甜點`,
+            catEn: `Bakery & Sweets`,
+            catJa: `スイーツ・ベーカリー`,
+            hoursZh: `09:00–19:00`,
+            hoursEn: `09:00–19:00`,
+            hoursJa: `09:00–19:00`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `延平北路上的老字號起酥蛋糕名店，外層千層起酥烤至香酥微鹹、內裡海綿蛋糕綿密鬆軟，是深受喜愛的台北經典伴手禮。`,
+            descEn: `A heritage Taipei bakery on Yanping North Road celebrated for its Puff Pastry Sponge Cake—flaky, savory-golden crust around a tender sponge center.`,
+            descJa: `延平北路にある老舗ベーカリー。香ばしい塩気のあるパイ生地でしっとりしたスポンジを包んだ名物「起酥蛋糕」は定番のお土産です。`
+          },
+          {
+            num: `11`,
+            nameZh: `維多麗亞的秋天`,
+            nameEn: `Victoria's Autumn`,
+            nameJa: `維多麗亞的秋天（バラ型ベビーカステラ）`,
+            catZh: `甜點`,
+            catEn: `Sweets`,
+            catJa: `スイーツ`,
+            hoursZh: `約 11:00 至傍晚`,
+            hoursEn: `Approx. 11:00 to evening`,
+            hoursJa: `11:00頃〜夕方まで`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `位於迪化街一段的特色點心舖，以精緻浪漫的玫瑰花造型雞蛋糕著稱，現烤香氣撲鼻且外型優雅，適合邊走邊吃。`,
+            descEn: `A charming Dihua Street stand crafting delicate rose-shaped Taiwanese egg cakes, freshly baked with rich dairy aroma for an easy handheld treat.`,
+            descJa: `迪化街にあるバラの花の形をしたベビーカステラ（鶏蛋糕）専門店。焼きたての優しい甘さと華やかな見た目で食べ歩きに最適です。`
+          },
+          {
+            num: `12`,
+            nameZh: `鯉魚 The Carp`,
+            nameEn: `The Carp`,
+            nameJa: `鯉魚 The Carp`,
+            catZh: `餐廳`,
+            catEn: `Restaurant`,
+            catJa: `レストラン`,
+            hoursZh: `門市 10:00–19:00／餐廳 11:30–20:45`,
+            hoursEn: `Shop 10:00–19:00 / Dining 11:30–20:45`,
+            hoursJa: `ショップ 10:00–19:00／レストラン 11:30–20:45`,
+            noteZh: `烏魚子創意料理`,
+            noteType: `info`,
+            descZh: `結合迪化街南北貨文化與現代餐飲的烏魚子創意料理餐廳；門市亦販售烏魚子爆米花與各類精緻烏魚子禮盒，送禮與品嚐皆宜。`,
+            descEn: `A modern Taiwanese bistro and specialty shop reimagining Dihua Street's dried seafood heritage through creative mullet roe dishes, gourmet popcorn, and gift sets.`,
+            descJa: `迪化街の乾物文化を現代風にアレンジしたカラスミ創作料理レストラン兼ショップ。カラスミ入りポップコーンや贈答用ギフトも人気です。`
+          },
+          {
+            num: `13`,
+            nameZh: `高建桶店`,
+            nameEn: `Gao Jian Barrel Shop`,
+            nameJa: `高建桶店`,
+            catZh: `選品店`,
+            catEn: `Craft & Lifestyle Shop`,
+            catJa: `雑貨・伝統工芸店`,
+            hoursZh: `09:00–20:00`,
+            hoursEn: `09:00–20:00`,
+            hoursJa: `09:00–20:00`,
+            noteZh: `僅收現金`,
+            noteType: `cash`,
+            descZh: `迪化街歷史悠久的傳統木桶與編織器物老店，販售竹編提籃、木質餐具、檜木桶與復古茄芷袋等台灣職人生活選物。`,
+            descEn: `A storied Dihua Street craft shop overflowing with woven bamboo baskets, hinoki woodenware, and iconic colorful Taiwanese market bags. Cash only.`,
+            descJa: `迪化街を代表する老舗の木桶・竹細工店。竹かごや木製食器、レトロな台湾漁師網バッグなどが店頭に並び、お土産探しに大人気です（現金のみ）。`
+          },
+          {
+            num: `14`,
+            nameZh: `滋養製菓／滋養豆餡舖`,
+            nameEn: `Ziyoung Wagashi`,
+            nameJa: `滋養製菓／滋養豆餡舖`,
+            catZh: `甜點`,
+            catEn: `Wagashi & Sweets`,
+            catJa: `和菓子`,
+            hoursZh: `09:00–18:00`,
+            hoursEn: `09:00–18:00`,
+            hoursJa: `09:00–18:00`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `創立自 1953 年、手藝傳承自日本師傅的 70 年和菓子老店，進駐迪化街紅磚巴洛克老屋；推薦最中配茶、銅鑼燒、鳳梨酥與冬季限定草莓大福。`,
+            descEn: `Founded in 1953 in a red-brick baroque townhouse, this 70-year wagashi house is celebrated for crisp monaka paired with tea, dorayaki, pineapple cakes, and winter strawberry daifuku.`,
+            descJa: `1953年創業、日本の職人の技を受け継ぐ70年の老舗和菓子店。赤レンガの建物で味わう最中セットや銅鑼焼、パイナップルケーキ、冬季限定の苺大福が絶品です。`
+          },
+          {
+            num: `15`,
+            nameZh: `Brush&Green`,
+            nameEn: `Brush&Green`,
+            nameJa: `Brush&Green`,
+            catZh: `選品店`,
+            catEn: `Select Shop`,
+            catJa: `セレクトショップ`,
+            hoursZh: `10:00–18:00`,
+            hoursEn: `10:00–18:00`,
+            hoursJa: `10:00–18:00`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `位於安西街由日籍店主經營的生活選物店，精選天然毛刷、居家清潔道具與質感日常雜貨，充滿細膩的日系生活美學。`,
+            descEn: `A calm select shop on Anxi Street curated by a Japanese owner, featuring natural-bristle brushes, thoughtful household tools, and timeless daily goods.`,
+            descJa: `安西街にある日本人オーナーの生活雑貨セレクトショップ。天然毛のブラシや丁寧な暮らしに寄り添う日用道具が美しく並びます。`
+          },
+          {
+            num: `16`,
+            nameZh: `昭和浪漫洗濯屋 霜淇淋專賣店`,
+            nameEn: `Showa Romantic Laundry — Soft Serve`,
+            nameJa: `昭和浪漫洗濯屋 ソフトクリーム専門店`,
+            catZh: `甜點`,
+            catEn: `Ice Cream & Café`,
+            catJa: `ソフトクリーム専門店`,
+            hoursZh: `11:30–18:00`,
+            hoursEn: `11:30–18:00`,
+            hoursJa: `11:30–18:00`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `由老屋改造的復古懷舊霜淇淋專賣店，保留木質老窗與昭和風格陳設，供應特色霜淇淋與手工布丁，為迪化街散步增添甜蜜句點。`,
+            descEn: `A nostalgic ice cream parlor housed in a restored vintage building on Anxi Street, serving artisanal soft-serve ice cream and classic pudding amid Showa-era charm.`,
+            descJa: `古民家を改装したレトロなソフトクリーム専門店。昭和の面影を残す木造空間で、濃厚な手作りソフトクリームやプリンを味わえます。`
+          },
+          {
+            num: `17`,
+            nameZh: `大稻埕碼頭五號水門`,
+            nameEn: `Dadaocheng Wharf (Water Gate No. 5)`,
+            nameJa: `大稻埕埠頭・五号水門`,
+            catZh: `景點`,
+            catEn: `Scenic Spot`,
+            catJa: `観光スポット`,
+            hoursZh: `戶外開放（傍晚夕陽至夜景時段最佳）`,
+            hoursEn: `Open outdoors (best at sunset & dusk)`,
+            hoursJa: `屋外開放（夕暮れ〜夜景時間帯がおすすめ）`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `穿越五號水門即可步入開闊的淡水河畔，17:00 前後恰好欣賞染紅河面的夕陽與河岸微風，隨後順遊前往寧夏夜市。`,
+            descEn: `Step through Water Gate No. 5 onto the Tamsui Riverfront around sunset to catch golden reflections and evening breezes before heading to Ningxia Night Market.`,
+            descJa: `五号水門を抜けると広がる淡水河の埠頭エリア。17時前後の夕暮れ時には、美しい夕日と川岸の夜景を楽しみながら寧夏夜市へ向かえます。`
+          }
+        ]
+      },
+      {
+        id: `zone-ningxia`,
+        kicker: `PART 02 ・ 17:45–19:45`,
+        title: `寧夏夜市`,
+        meta: `站點 18–20 ・ 500碗與必比登名攤、周邊採買`,
+        stops: [
+          {
+            num: `18`,
+            nameZh: `九乘九文具專家 台北寧夏店`,
+            nameEn: `9x9 Stationery Expert — Taipei Ningxia`,
+            nameJa: `九乗九文具専門家 台北寧夏店`,
+            catZh: `文具店`,
+            catEn: `Stationery Store`,
+            catJa: `文具店`,
+            hoursZh: `10:00–22:30`,
+            hoursEn: `10:00–22:30`,
+            hoursJa: `10:00–22:30`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `位於寧夏夜市正對面，設有 1F 與 B1 兩層寬敞賣場，販售文具、創意禮品、玩具與生活百貨，支援信用卡與多元行動支付（含 PayPay）。`,
+            descEn: `Directly across from Ningxia Night Market with two spacious floors (1F & B1) stocked with stationery, gifts, and toys. Accepts credit cards and mobile payments including PayPay.`,
+            descJa: `寧夏夜市の目の前にある2フロア構成の大型文具店。文房具からギフト、雑貨まで品揃え豊富で、クレジットカードやPayPayなど多彩な決済に対応しています。`
+          },
+          {
+            num: `19`,
+            nameZh: `寧夏觀光夜市`,
+            nameEn: `Ningxia Night Market`,
+            nameJa: `寧夏観光夜市`,
+            catZh: `夜市美食`,
+            catEn: `Night Market`,
+            catJa: `夜市グルメ`,
+            hoursZh: `17:00–23:30`,
+            hoursEn: `17:00–23:30`,
+            hoursJa: `17:00–23:30`,
+            noteZh: `8 大推薦名攤`,
+            noteType: `info`,
+            descZh: `被譽為「台北人的胃」，凝聚百年圓環庶民飲食文化、米其林必比登與 500 碗評審推薦名攤，精選 8 家必吃清單如下：`,
+            descEn: `Known as "Taipei's Stomach," this beloved night market gathers Michelin Bib Gourmand stalls and 500 Bowls critic favorites. Eight recommended highlights:`,
+            descJa: `「台北の胃袋」と称される名門夜市。ミシュラン・ビブグルマン掲載店や「500碗」審査員お気に入りの名店が並びます。おすすめ8選：`,
+            stalls: [
+              {
+                nameZh: `劉芋仔蛋黃芋餅`,
+                dishZh: `蛋黃芋餅、香酥芋丸`,
+                en: `Liu Yu Zi Taro Ball — Salted egg yolk taro cake & crispy taro balls`,
+                ja: `劉芋仔蛋黃芋餅 — 塩漬け卵黄入りタロ芋餅・カリッとタロ芋団子`
+              },
+              {
+                nameZh: `豬肝榮仔`,
+                dishZh: `洋蔥清甜豬肝湯、香蔥芋頭糕`,
+                en: `Rong's Pork Liver — Tender pork liver soup in sweet onion broth, taro cake`,
+                ja: `豬肝榮仔 — 臭みのない柔らか豚レバースープ・ネギ入りタロ芋餅`
+              },
+              {
+                nameZh: `圓環邊蚵仔煎`,
+                dishZh: `厚Q粉漿台南鮮蚵煎`,
+                en: `Yuan Huan Bian Oyster Omelet — Chewy batter omelet with fresh Tainan oysters`,
+                ja: `圓環邊蚵仔煎 — もちもち生地と新鮮な台南産牡蠣のオムレツ`
+              },
+              {
+                nameZh: `賴雞蛋蚵仔煎`,
+                dishZh: `上層酥脆土雞蛋蚵仔煎`,
+                en: `Lai's Egg Oyster Omelet — Crispy-edged free-range egg oyster omelet`,
+                ja: `賴雞蛋蚵仔煎 — 表面パリッと香ばしい地鶏卵の牡蠣オムレツ`
+              },
+              {
+                nameZh: `鴨頭正二代`,
+                dishZh: `蛋包瓜仔肉湯、滷肉飯`,
+                en: `Ya Tou Zheng 2nd Gen — Soft-poached duck egg pickled-melon pork soup & braised pork rice`,
+                ja: `鴨頭正二代 — 半熟アヒル卵入り瓜仔肉スープ・魯肉飯`
+              },
+              {
+                nameZh: `知高飯`,
+                dishZh: `滷蹄膀飯、蝦仁蛋包湯`,
+                en: `Zhi Gao Fan — Braised pork hock rice & shrimp poached-egg soup`,
+                ja: `知高飯 — じっくり煮込んだ豚すね肉ご飯・エビと半熟卵のスープ`
+              },
+              {
+                nameZh: `豆花莊`,
+                dishZh: `甘蔗冰沙豆花、黑心白玉湯圓`,
+                en: `Douhua Zhuang — Traditional tofu pudding with sugarcane shaved ice & sesame-filled tangyuan`,
+                ja: `豆花莊 — サトウキビかき氷の豆花・黒ごま入り白玉団子`
+              },
+              {
+                nameZh: `魏祥記純糖麻糬`,
+                dishZh: `七道工序純糖麻糬、燒麻糬冰`,
+                en: `Wei Xiang Ji Pure Sugar Mochi — Warm sugar-boiled mochi & shaved-ice mochi`,
+                ja: `魏祥記純糖麻糬 — 伝統製法の純糖もち・冷たいかき氷白玉もち`
+              }
+            ]
+          },
+          {
+            num: `20`,
+            nameZh: `小北百貨 寧夏店`,
+            nameEn: `Showba Variety Store — Ningxia`,
+            nameJa: `小北百貨 寧夏店`,
+            catZh: `生活百貨`,
+            catEn: `24H Variety Store`,
+            catJa: `24時間生活雑貨店`,
+            hoursZh: `24 小時營業`,
+            hoursEn: `Open 24 Hours`,
+            hoursJa: `24時間営業`,
+            noteZh: `24 小時全年無休`,
+            noteType: `info`,
+            descZh: `位於寧夏路口的 24 小時全年無休連鎖生活百貨，從日用品、零食伴手禮到旅行急用小物皆可一站購足，支援多元支付。`,
+            descEn: `A 24-hour Taiwanese neighborhood variety store right on Ningxia Road—convenient for everyday essentials, snacks, and travel supplies with multiple payment options.`,
+            descJa: `寧夏路にある24時間・年中無休の生活雑貨スーパー。日用品やお菓子、旅先で急に必要になった小物までワンストップで購入できます。`
+          }
+        ]
+      },
+      {
+        id: `zone-ximen`,
+        kicker: `PART 03 ・ 19:55–21:30`,
+        title: `西門町`,
+        meta: `站點 21–28 ・ 夜間潮流街區、老派咖啡與紅樓`,
+        stops: [
+          {
+            num: `21`,
+            nameZh: `臺虎西門 Taihu Driftwood`,
+            nameEn: `Taihu Brewing — Ximen (Driftwood)`,
+            nameJa: `臺虎西門 Taihu Driftwood`,
+            catZh: `酒吧`,
+            catEn: `Craft Beer Bar`,
+            catJa: `クラフトビアバー`,
+            hoursZh: `17:00–23:30（週四最後加點 23:00）`,
+            hoursEn: `17:00–23:30 (last order 23:00)`,
+            hoursJa: `17:00–23:30（木曜ラストオーダー 23:00）`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `台灣知名精釀啤酒品牌臺虎的西門門市，主打漂流木海灘風格裝潢與多款現拉精釀生啤，適合作為晚間抵達西門町的小酌起點。`,
+            descEn: `Taihu Brewing's Ximen taproom featuring a relaxed driftwood-style interior and rotating Taiwanese craft beers on tap for an easy evening start in Ximending.`,
+            descJa: `台湾発の人気クラフトビールブランド「臺虎精釀」の西門タップルーム。流木を取り入れた空間で、多彩な生クラフトビールを楽しめます。`
+          },
+          {
+            num: `22`,
+            nameZh: `天天利美食坊`,
+            nameEn: `Tian Tian Li Delicacies`,
+            nameJa: `天天利美食坊`,
+            catZh: `小吃`,
+            catEn: `Local Eatery`,
+            catJa: `ローカルグルメ`,
+            hoursZh: `11:00–22:30`,
+            hoursEn: `11:00–22:30`,
+            hoursJa: `11:00–22:30`,
+            noteZh: `僅收現金`,
+            noteType: `cash`,
+            descZh: `西門町經典排隊平價美食名店，以半熟煎蛋滷肉飯、蚵仔煎與蘿蔔糕等道地台灣庶民小吃深受本地人與觀光客喜愛。`,
+            descEn: `A bustling Ximending local favorite famed for braised pork rice topped with a runny fried egg, oyster omelets, and pan-fried turnip cake. Cash only.`,
+            descJa: `西門町で行列のできる大衆食堂。半熟目玉焼きを乗せた名物「魯肉飯」や牡蠣オムレツ、大根餅が絶品です（現金のみ）。`
+          },
+          {
+            num: `23`,
+            nameZh: `阿宗麵線`,
+            nameEn: `Ay-Chung Flour-Rice Noodle`,
+            nameJa: `阿宗麵線`,
+            catZh: `小吃`,
+            catEn: `Street Snack`,
+            catJa: `ローカルグルメ`,
+            hoursZh: `09:00–22:30`,
+            hoursEn: `09:00–22:30`,
+            hoursJa: `09:00–22:30`,
+            noteZh: `僅收現金`,
+            noteType: `cash`,
+            descZh: `西門町最具代表性的立食街頭名店（峨眉街口），以柴魚風味濃郁的滑順大腸麵線聞名，可搭配特製辣醬、蒜泥與烏醋享用。`,
+            descEn: `An iconic standing-only street food landmark in Ximending, serving steaming bonito-broth vermicelli with braised pork intestines, chili, garlic, and vinegar. Cash only.`,
+            descJa: `西門町のシンボル的存在である立ち食い麺線の名店。鰹だし香るトロトロの麺線とモツに、お好みでラー油やニンニクを加えて味わいます（現金のみ）。`
+          },
+          {
+            num: `24`,
+            nameZh: `文林文具`,
+            nameEn: `Many Stationery`,
+            nameJa: `文林文具`,
+            catZh: `文具店`,
+            catEn: `Stationery & Gift Shop`,
+            catJa: `文具・キャラクター雑貨店`,
+            hoursZh: `11:00–22:30`,
+            hoursEn: `11:00–22:30`,
+            hoursJa: `11:00–22:30`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `位於阿宗麵線斜對角的人氣文具禮品店，匯集滿滿吉伊卡哇、三麗鷗、懶懶熊等日本 IP 玩偶與水晶貼紙，還有整面紙膠帶牆與 TOMICA 小汽車（支援現金、LINE Pay、信用卡）。`,
+            descEn: `Right across from Ay-Chung Noodle, this treasure-trove stationery shop is packed with Chiikawa, Sanrio, Rilakkuma goods, washi tape walls, and TOMICA cars.`,
+            descJa: `阿宗麺線の斜め向かいにある文具・ギフト店。ちいかわ、サンリオ、リラックマのグッズやマステの壁、トミカが豊富に揃います。`
+          },
+          {
+            num: `25`,
+            nameZh: `幸福堂西門町全球旗艦店`,
+            nameEn: `Xing Fu Tang — Ximending Global Flagship`,
+            nameJa: `幸福堂 西門町グローバル旗艦店`,
+            catZh: `飲品`,
+            catEn: `Bubble Tea Shop`,
+            catJa: `タピオカドリンク店`,
+            hoursZh: `08:30–00:30`,
+            hoursEn: `08:30–00:30`,
+            hoursJa: `08:30–00:30`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `主打現場手炒黑糖珍珠鮮奶的台灣人氣手搖飲旗艦店，焦糖黑糖香氣濃郁且視覺吸睛，夜間依舊熱鬧好拍。`,
+            descEn: `Global flagship of the famed brown sugar boba brand, showcasing freshly stir-fried caramelized tapioca pearls with rich milk—a lively late-night stop.`,
+            descJa: `店頭の大鍋で炒めた黒糖タピオカが名物のグローバル旗艦店。香ばしい黒糖と濃厚なミルクの調和を夜の西門町で味わえます。`
+          },
+          {
+            num: `26`,
+            nameZh: `久大文具連鎖 西門町店`,
+            nameEn: `9ta Stationery — Ximending`,
+            nameJa: `久大文具連鎖 西門町店`,
+            catZh: `文具店`,
+            catEn: `Stationery Store`,
+            catJa: `文具店`,
+            hoursZh: `10:30–22:30`,
+            hoursEn: `10:30–22:30`,
+            hoursJa: `10:30–22:30`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `鄰近捷運西門站 6 號出口的大型 B1 文具賣場，品項涵蓋書寫工具、手帳貼紙與生活小物，營業至 22:30，方便壓軸補齊文具伴手禮。`,
+            descEn: `A spacious basement stationery store steps from Ximen MRT Exit 6, offering a comprehensive selection of pens, planners, stickers, and daily goods until 22:30.`,
+            descJa: `西門駅6番出口すぐの地下1階にある大型文具店。筆記具や手帳グッズ、雑貨まで幅広く揃い、22:30まで買い物を楽しめます。`
+          },
+          {
+            num: `27`,
+            nameZh: `蜂大咖啡`,
+            nameEn: `Fong Da Coffee`,
+            nameJa: `蜂大咖啡`,
+            catZh: `咖啡廳`,
+            catEn: `Heritage Café`,
+            catJa: `老舗喫茶店`,
+            hoursZh: `08:00–21:30`,
+            hoursEn: `08:00–21:30`,
+            hoursJa: `08:00–21:30`,
+            noteZh: ``,
+            noteType: ``,
+            descZh: `創立於西門町成都路上的老字號自烘咖啡館，騎樓透明玻璃罐裝滿合桃酥、雞仔餅等懷舊茶點，搭配香醇咖啡感受老台北夜色。`,
+            descEn: `A classic retro coffee house on Chengdu Road, known for its storefront glass jars of walnut cookies and traditional pastries served alongside house-roasted coffee.`,
+            descJa: `成都路にある老舗喫茶店。店頭のガラス瓶に並んだ胡桃クッキーや中華菓子と一緒に、自家焙煎の香り高いコーヒーを味わえます。`
+          },
+          {
+            num: `28`,
+            nameZh: `西門紅樓`,
+            nameEn: `The Red House`,
+            nameJa: `西門紅樓`,
+            catZh: `景點`,
+            catEn: `Historic Landmark`,
+            catJa: `歴史的建築・観光スポット`,
+            hoursZh: `外觀拍照`,
+            hoursEn: `Exterior photo stop`,
+            hoursJa: `外観写真スポット`,
+            noteZh: `外觀拍照`,
+            noteType: `info`,
+            descZh: `建於 1908 年的百年紅磚八角樓古蹟，夜間點燈後極具歷史韻味，適合作為西門町散步壓軸拍照地標，隨後返回城市商旅－南西館。`,
+            descEn: `Built in 1908, this iconic octagonal red-brick monument glows warmly after dark—an ideal final photo stop before returning to City Suites Taipei Nanxi.`,
+            descJa: `1908年築の八角形赤レンガ歴史建築。夜間のライトアップは格別の趣があり、散策の締めくくりに記念撮影をした後、ホテルへ戻ります。`
+          }
+        ]
+      }
+    ];
+
+    const globalState = {
+      enOpen: {},
+      jaOpen: {},
+      mode: `zh`
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function renderRoute() {
+      const container = document.getElementById(`route-container`);
+      if (!container) return;
+
+      let html = ``;
+      for (let z = 0; z < ZONES.length; z++) {
+        const zone = ZONES[z];
+        html += `<section class="zone-section" id="${zone.id}" aria-labelledby="${zone.id}-title">`;
+        html += `  <div class="zone-header">`;
+        html += `    <div class="zone-title-wrap">`;
+        html += `      <span class="zone-kicker">${escapeHtml(zone.kicker)}</span>`;
+        html += `      <h2 class="zone-title" id="${zone.id}-title">${escapeHtml(zone.title)}</h2>`;
+        html += `    </div>`;
+        html += `    <span class="zone-meta">${escapeHtml(zone.meta)}</span>`;
+        html += `  </div>`;
+        html += `  <div class="stops-list">`;
+
+        for (let i = 0; i < zone.stops.length; i++) {
+          const stop = zone.stops[i];
+          const noteClass = stop.noteType === `cash`
+            ? `note-tag is-cash`
+            : (stop.noteType === `lang` ? `note-tag is-lang` : `note-tag`);
+
+          html += `<article class="stop-card" id="stop-${stop.num}">`;
+          html += `  <div class="stop-meta-row">`;
+          html += `    <span class="stop-index">STOP ${escapeHtml(stop.num)}</span>`;
+          html += `    <span class="stop-hours">`;
+          html += `      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
+          html += `      <span>${escapeHtml(stop.hoursZh)}</span>`;
+          html += `    </span>`;
+          if (stop.noteZh) {
+            html += `    <span class="${noteClass}">${escapeHtml(stop.noteZh)}</span>`;
+          }
+          html += `  </div>`;
+
+          html += `  <div class="stop-title-block">`;
+          html += `    <div class="stop-title-row">`;
+          html += `      <h3 class="stop-name">${escapeHtml(stop.nameZh)}</h3>`;
+          html += `      <span class="category-badge">${escapeHtml(stop.catZh)}</span>`;
+          html += `    </div>`;
+          html += `    <p class="category-bilingual">EN: ${escapeHtml(stop.catEn)} ／ JA: ${escapeHtml(stop.catJa)}</p>`;
+          html += `  </div>`;
+
+          html += `  <p class="stop-desc">${escapeHtml(stop.descZh)}</p>`;
+
+          if (stop.stalls && stop.stalls.length > 0) {
+            html += `  <div class="stall-grid" aria-label="推薦夜市攤位">`;
+            for (let s = 0; s < stop.stalls.length; s++) {
+              const st = stop.stalls[s];
+              html += `    <div class="stall-item">`;
+              html += `      <span class="stall-name">${escapeHtml(st.nameZh)}</span>`;
+              html += `      <span class="stall-dish">${escapeHtml(st.dishZh)}</span>`;
+              html += `    </div>`;
+            }
+            html += `  </div>`;
+          }
+
+          html += `  <div class="tr-panels">`;
+          html += `    <div class="tr-panel" id="panel-en-${stop.num}" aria-hidden="true">`;
+          html += `      <div class="tr-lang-header">`;
+          html += `        <span class="tr-lang-code">ENGLISH</span>`;
+          html += `        <span class="tr-cat-pill">${escapeHtml(stop.catEn)}</span>`;
+          html += `      </div>`;
+          html += `      <p class="tr-name">${escapeHtml(stop.nameEn)}</p>`;
+          html += `      <p class="tr-hours">Hours: ${escapeHtml(stop.hoursEn)}</p>`;
+          html += `      <p class="tr-desc">${escapeHtml(stop.descEn)}</p>`;
+          if (stop.stalls && stop.stalls.length > 0) {
+            html += `      <ul class="tr-stalls">`;
+            for (let s = 0; s < stop.stalls.length; s++) {
+              html += `        <li>${escapeHtml(stop.stalls[s].en)}</li>`;
+            }
+            html += `      </ul>`;
+          }
+          html += `    </div>`;
+
+          html += `    <div class="tr-panel" id="panel-ja-${stop.num}" aria-hidden="true">`;
+          html += `      <div class="tr-lang-header">`;
+          html += `        <span class="tr-lang-code">日本語</span>`;
+          html += `        <span class="tr-cat-pill">${escapeHtml(stop.catJa)}</span>`;
+          html += `      </div>`;
+          html += `      <p class="tr-name">${escapeHtml(stop.nameJa)}</p>`;
+          html += `      <p class="tr-hours">営業時間：${escapeHtml(stop.hoursJa)}</p>`;
+          html += `      <p class="tr-desc">${escapeHtml(stop.descJa)}</p>`;
+          if (stop.stalls && stop.stalls.length > 0) {
+            html += `      <ul class="tr-stalls">`;
+            for (let s = 0; s < stop.stalls.length; s++) {
+              html += `        <li>${escapeHtml(stop.stalls[s].ja)}</li>`;
+            }
+            html += `      </ul>`;
+          }
+          html += `    </div>`;
+          html += `  </div>`;
+
+          html += `  <div class="card-actions">`;
+          html += `    <button type="button" class="copy-btn" id="copy-btn-${stop.num}" onclick="copyStopName('${stop.num}', this)">`;
+          html += `      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+          html += `      <span>複製店名</span>`;
+          html += `    </button>`;
+          html += `    <div class="tr-btn-group">`;
+          html += `      <button type="button" class="tr-btn" id="btn-en-${stop.num}" aria-expanded="false" aria-controls="panel-en-${stop.num}" onclick="toggleLang('${stop.num}', 'en')">English 譯文</button>`;
+          html += `      <button type="button" class="tr-btn" id="btn-ja-${stop.num}" aria-expanded="false" aria-controls="panel-ja-${stop.num}" onclick="toggleLang('${stop.num}', 'ja')">日本語 訳文</button>`;
+          html += `    </div>`;
+          html += `  </div>`;
+          html += `</article>`;
+        }
+
+        html += `  </div>`;
+        html += `</section>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function findStopByNum(num) {
+      for (let z = 0; z < ZONES.length; z++) {
+        const stops = ZONES[z].stops;
+        for (let i = 0; i < stops.length; i++) {
+          if (stops[i].num === num) return stops[i];
+        }
+      }
+      return null;
+    }
+
+    function applyPanelState(num, lang, isOpen) {
+      const panel = document.getElementById(`panel-` + lang + `-` + num);
+      const btn = document.getElementById(`btn-` + lang + `-` + num);
+      if (!panel || !btn) return;
+
+      if (isOpen) {
+        panel.classList.add(`is-visible`);
+        panel.setAttribute(`aria-hidden`, `false`);
+        btn.classList.add(`is-open`);
+        btn.setAttribute(`aria-expanded`, `true`);
+      } else {
+        panel.classList.remove(`is-visible`);
+        panel.setAttribute(`aria-hidden`, `true`);
+        btn.classList.remove(`is-open`);
+        btn.setAttribute(`aria-expanded`, `false`);
+      }
+    }
+
+    function toggleLang(num, lang) {
+      const map = lang === `en` ? globalState.enOpen : globalState.jaOpen;
+      const next = !map[num];
+      map[num] = next;
+      applyPanelState(num, lang, next);
+      syncModeButtons();
+    }
+
+    function syncModeButtons() {
+      const modes = [`zh`, `en`, `ja`, `all`];
+      for (let i = 0; i < modes.length; i++) {
+        const b = document.getElementById(`mode-` + modes[i]);
+        if (b) {
+          if (globalState.mode === modes[i]) {
+            b.classList.add(`is-active`);
+          } else {
+            b.classList.remove(`is-active`);
+          }
+        }
+      }
+    }
+
+    function setGlobalLangMode(mode) {
+      globalState.mode = mode;
+      const openEn = mode === `en` || mode === `all`;
+      const openJa = mode === `ja` || mode === `all`;
+
+      for (let z = 0; z < ZONES.length; z++) {
+        const stops = ZONES[z].stops;
+        for (let i = 0; i < stops.length; i++) {
+          const num = stops[i].num;
+          globalState.enOpen[num] = openEn;
+          globalState.jaOpen[num] = openJa;
+          applyPanelState(num, `en`, openEn);
+          applyPanelState(num, `ja`, openJa);
+        }
+      }
+      syncModeButtons();
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement(`textarea`);
+      textarea.value = text;
+      textarea.setAttribute(`readonly`, ``);
+      textarea.style.position = `fixed`;
+      textarea.style.left = `-9999px`;
+      textarea.style.top = `0`;
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand(`copy`);
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    function showCopySuccess(btn, stopName) {
+      if (!btn) return;
+      const originalHtml = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>複製店名</span>`;
+      const copiedHtml = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>已複製店名</span>`;
+
+      btn.classList.add(`is-copied`);
+      btn.innerHTML = copiedHtml;
+
+      const announcer = document.getElementById(`live-announcer`);
+      if (announcer) {
+        announcer.textContent = `已複製：` + stopName;
+      }
+
+      if (btn.dataset.timerId) {
+        clearTimeout(Number(btn.dataset.timerId));
+      }
+      const tid = setTimeout(function () {
+        btn.classList.remove(`is-copied`);
+        btn.innerHTML = originalHtml;
+      }, 1800);
+      btn.dataset.timerId = String(tid);
+    }
+
+    function copyStopName(num, btn) {
+      const stop = findStopByNum(num);
+      if (!stop) return;
+      const text = stop.nameZh;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopySuccess(btn, text);
+        }).catch(function () {
+          fallbackCopyText(text);
+          showCopySuccess(btn, text);
+        });
+      } else {
+        fallbackCopyText(text);
+        showCopySuccess(btn, text);
+      }
+    }
+
+    function setActiveDockZone(zoneId) {
+      const ids = [`zone-dadaocheng`, `zone-ningxia`, `zone-ximen`];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(`dock-` + ids[i]);
+        if (el) {
+          if (ids[i] === zoneId) {
+            el.classList.add(`is-current`);
+          } else {
+            el.classList.remove(`is-current`);
+          }
+        }
+      }
+    }
+
+    function jumpToZone(zoneId) {
+      const target = document.getElementById(zoneId);
+      if (!target) return;
+      target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      setActiveDockZone(zoneId);
+    }
+
+    function scrollToTopPage() {
+      const topEl = document.getElementById(`top`);
+      if (topEl) {
+        topEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+      } else {
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      }
+    }
+
+    function initZoneObserver() {
+      if (typeof IntersectionObserver !== `function`) return;
+      const sections = document.querySelectorAll(`.zone-section`);
+      if (!sections || sections.length === 0) return;
+
+      const observer = new IntersectionObserver(function (entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            setActiveDockZone(entries[i].target.id);
+          }
+        }
+      }, {
+        rootMargin: `-20% 0px -65% 0px`,
+        threshold: 0.01
+      });
+
+      for (let i = 0; i < sections.length; i++) {
+        observer.observe(sections[i]);
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      renderRoute();
+      initZoneObserver();
+    });
+  </script>
+</body>
+</html>
